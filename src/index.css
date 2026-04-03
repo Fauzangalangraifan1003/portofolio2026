@@ -1,0 +1,20 @@
+/* 1. Import font Nunito dari Google Fonts (taruh di baris paling atas) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap');
+
+/* Import Tailwind CSS versi 4 */
+@import "tailwindcss";
+
+/* 2. Konfigurasi Theme Tailwind v4 untuk menimpa font bawaan */
+@theme {
+  --font-sans: "Nunito", sans-serif;
+}
+
+/* Tambahan kecil agar efek scroll saat klik menu Navbar menjadi halus */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
