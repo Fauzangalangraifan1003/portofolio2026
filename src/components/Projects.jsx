@@ -30,14 +30,14 @@ export default function Projects() {
       title: "Perpustakaan Sekolah",
       desc: "Sistem informasi manajemen perpustakaan untuk mempermudah sirkulasi peminjaman dan pengembalian buku.",
       tech: ["Laravel","Mysql"],
-      image: "#" // Jangan lupa disesuaikan path gambarnya nanti
+      image: null // Tambahkan screenshot proyek di public/Image lalu isi path-nya di sini
     },
     {
       id: 5,
-      title: "Sistem Pendukung Keputusan",
-      desc: "Aplikasi berbasis web untuk membantu analisa dan pengambilan keputusan menggunakan metode perhitungan spesifik.",
-      tech: ["Laravel","Mysql"],
-      image: "/Image/spk.png"
+      title: "Sistem Pendukung Keputusan Rekomendasi Judul Skripsi",
+      desc: "Aplikasi web berbasis JavaScript yang membantu mahasiswa menentukan rekomendasi judul skripsi secara objektif melalui metode pengambilan keputusan multi-kriteria. Data kriteria, alternatif, dan hasil perhitungan dikelola menggunakan database Turso.",
+      tech: ["JavaScript", "Turso DB"],
+      image: null // Screenshot menyusul
     }
   ];
 
@@ -111,12 +111,18 @@ export default function Projects() {
             >
               {/* Bagian Gambar Proyek */}
               <div className="w-full h-48 overflow-hidden relative border-b border-slate-800">
-                <motion.img 
-                  src={p.image} 
-                  alt={p.title} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-[#060a14]/30 group-hover:bg-transparent transition-colors duration-300"></div>
+                {p.image ? (
+                  <motion.img 
+                    src={p.image} 
+                    alt={p.title} 
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-600/20 via-slate-900 to-purple-600/20 px-6 text-center group-hover:scale-110 transition-transform duration-500">
+                    <span className="text-lg font-bold text-white/70 tracking-wide">{p.title}</span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-[#060a14]/30 group-hover:bg-transparent transition-colors duration-300 pointer-events-none"></div>
               </div>
 
               {/* Bagian Konten Kartu */}

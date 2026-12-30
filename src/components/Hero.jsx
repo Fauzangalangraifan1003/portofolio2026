@@ -1,9 +1,11 @@
 // eslint-disable-next-line no-unused-vars
-import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export default function Hero() {
   const canvasRef = useRef(null);
+  const [showCv, setShowCv] = useState(false);
 
   // Efek Partikel Background
   useEffect(() => {
@@ -138,13 +140,16 @@ export default function Hero() {
 
           {/* Role */}
           <motion.p variants={item} className="text-xl sm:text-2xl font-bold mb-6" style={{ color: "rgba(255,255,255,0.2)", letterSpacing: "0.01em" }}>
-            Web Developer &amp; Informatics Student
+            Web Developer &amp; Informatics Graduate
           </motion.p>
 
           {/* Description */}
           <motion.p variants={item} className="text-base md:text-lg leading-relaxed font-light max-w-xl mb-10 text-slate-400">
-            Crafting <span className="text-slate-200 font-medium">modern, responsive</span> web
-            applications — from pixel-perfect frontends to robust backends. Passionate about clean code and great user experiences.
+            Lulusan <span className="text-slate-200 font-medium">S1 Teknik Informatika STMIK Mardira Indonesia (IPK 3,65)</span> yang
+            berfokus pada pengembangan aplikasi web berbasis Laravel, PHP, MySQL, serta teknologi frontend
+            (HTML, CSS, dan JavaScript). Berpengalaman mengembangkan sistem secara menyeluruh mulai dari
+            perancangan database, implementasi fitur, hingga pengujian aplikasi, serta terbiasa memanfaatkan
+            AI tools untuk efisiensi proses coding, debugging, dan dokumentasi teknis.
           </motion.p>
 
           {/* Buttons */}
@@ -159,6 +164,11 @@ export default function Hero() {
               style={{ color: "rgba(255,255,255,0.7)", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", backdropFilter: "blur(8px)" }}>
               Contact Me <span>↗</span>
             </motion.a>
+            <motion.button type="button" onClick={() => setShowCv(true)} whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}
+              className="flex items-center gap-2 px-8 py-3.5 rounded-full font-medium text-[15px] cursor-pointer"
+              style={{ color: "#7db3ff", border: "1px solid rgba(56,130,255,0.3)", background: "rgba(56,130,255,0.07)", backdropFilter: "blur(8px)" }}>
+              Lihat CV <span>↗</span>
+            </motion.button>
           </motion.div>
 
           {/* Stats */}
@@ -203,7 +213,7 @@ export default function Hero() {
                 // GANTI PATH INI DENGAN FOTO ASLIMU (Disarankan rasio 1:1 atau kotak)
                 src="/Image/Owner.jpeg" 
                 alt="Fauzan Profile" 
-                className="w-full h-full object-cover scale-105 hover:scale-110 transition-transform duration-700"
+                className="w-full h-full object-cover object-[center_5%] scale-110 hover:scale-[1.15] transition-transform duration-700"
               />
             </div>
 
@@ -217,6 +227,58 @@ export default function Hero() {
         </motion.div>
 
       </div>
+
+      {/* Modal Preview CV */}
+      {createPortal(
+        <AnimatePresence>
+          {showCv && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowCv(false)}
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+            >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl h-[85vh] bg-slate-900 border border-white/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10">
+                <h3 className="text-white font-semibold text-sm sm:text-base">CV Fauzan Galang Raifan</h3>
+                <div className="flex items-center gap-2">
+                  <a
+                    href="/CVFauzanGalangRaifan2026.pdf"
+                    download="CVFauzanGalangRaifan2026.pdf"
+                    className="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-white no-underline"
+                    style={{ background: "linear-gradient(135deg, #3882ff, #6040ee)" }}
+                  >
+                    Unduh CV ↓
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowCv(false)}
+                    aria-label="Tutup preview CV"
+                    className="w-9 h-9 flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <iframe
+                src="/CVFauzanGalangRaifan2026.pdf#toolbar=0&navpanes=0"
+                title="Preview CV Fauzan Galang Raifan"
+                className="flex-1 w-full bg-white"
+              />
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* Tag style */}
       <style>{`

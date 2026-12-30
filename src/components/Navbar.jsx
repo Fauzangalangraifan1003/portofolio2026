@@ -43,12 +43,14 @@ export default function Navbar() {
             
             {/* Logo diganti dengan Foto */}
             <a href="#home" className="flex items-center gap-2 group">
-              <img 
-                // GANTI PATH INI DENGAN NAMA FILE FOTOMU
-                src="/Image/Owner.jpeg" 
-                alt="Fauzan Profile" 
-                className="h-10 w-10 object-cover rounded-full border-2 border-transparent group-hover:border-blue-500 transition-all duration-300 shadow-sm"
-              />
+              <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-transparent group-hover:border-blue-500 transition-all duration-300 shadow-sm">
+                <img 
+                  // GANTI PATH INI DENGAN NAMA FILE FOTOMU
+                  src="/Image/Owner.jpeg" 
+                  alt="Fauzan Profile" 
+                  className="h-full w-full object-cover object-[center_20%] scale-110"
+                />
+              </div>
               {/* Kalau kamu mau tetap ada teks nama di sebelah foto, uncomment baris di bawah ini: */}
               {/* <span className="font-bold text-white text-lg hidden sm:block">Fauzan.</span> */}
             </a>

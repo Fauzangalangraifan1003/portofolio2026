@@ -1,9 +1,10 @@
 // eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 import { 
-  FaHtml5, FaCss3Alt, FaJs, FaPhp, FaLaravel, FaDatabase, 
-  FaFileWord, FaFileExcel, FaFilePowerpoint, FaPalette,
-  FaComments, FaMicrochip, FaSearchPlus, FaUsers, FaLightbulb
+  FaHtml5, FaCss3Alt, FaJs, FaPhp, FaLaravel, FaDatabase, FaPlug, FaMobileAlt,
+  FaFileWord, FaFileExcel, FaFilePowerpoint, FaPalette, FaCode, FaGitAlt, FaVideo, FaGoogle,
+  FaComments, FaMicrochip, FaSearchPlus, FaUsers, FaLightbulb,
+  FaPuzzlePiece, FaClock, FaBullhorn
 } from "react-icons/fa";
 
 export default function Skills() {
@@ -15,6 +16,8 @@ export default function Skills() {
     { name: "PHP", level: 55, status: "Basic", icon: <FaPhp size={40} className="text-indigo-400" /> },
     { name: "Laravel", level: 70, status: "Beginner", icon: <FaLaravel size={40} className="text-red-500" /> },
     { name: "MySQL", level: 55, status: "Basic", icon: <FaDatabase size={40} className="text-blue-300" /> },
+    { name: "REST API", level: 55, status: "Basic", icon: <FaPlug size={40} className="text-emerald-400" /> },
+    { name: "Responsive Design", level: 60, status: "Basic", icon: <FaMobileAlt size={40} className="text-cyan-400" /> },
   ];
 
   // Data Tools & Office dari CV
@@ -23,6 +26,10 @@ export default function Skills() {
     { name: "MS Excel", level: 60, status: "Basic", icon: <FaFileExcel size={40} className="text-green-600" /> },
     { name: "MS PowerPoint", level: 70, status: "Intermediate", icon: <FaFilePowerpoint size={40} className="text-orange-600" /> },
     { name: "Canva", level: 65, status: "Basic", icon: <FaPalette size={40} className="text-blue-400" /> },
+    { name: "VS Code", level: 75, status: "Intermediate", icon: <FaCode size={40} className="text-sky-400" /> },
+    { name: "Git", level: 55, status: "Basic", icon: <FaGitAlt size={40} className="text-orange-500" /> },
+    { name: "CapCut", level: 70, status: "Intermediate", icon: <FaVideo size={40} className="text-pink-400" /> },
+    { name: "Google Workspace", level: 65, status: "Basic", icon: <FaGoogle size={40} className="text-emerald-400" /> },
   ];
 
   // Data Soft Skills dari CV
@@ -32,6 +39,9 @@ export default function Skills() {
     { name: "Teliti & Detail Oriented", icon: <FaSearchPlus size={30} className="text-amber-400" /> },
     { name: "Bekerja dalam Tim", icon: <FaUsers size={30} className="text-pink-400" /> },
     { name: "Adaptif Teknologi", icon: <FaLightbulb size={30} className="text-cyan-400" /> },
+    { name: "Problem Solving", icon: <FaPuzzlePiece size={30} className="text-blue-400" /> },
+    { name: "Manajemen Waktu", icon: <FaClock size={30} className="text-red-400" /> },
+    { name: "Kemampuan Presentasi", icon: <FaBullhorn size={30} className="text-yellow-400" /> },
   ];
 
   const containerVariants = {
@@ -91,7 +101,7 @@ export default function Skills() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6"
+            className="grid grid-cols-2 md:grid-cols-4 gap-6"
           >
             {technicalSkills.map((skill) => (
               <SkillCard key={skill.name} skill={skill} variants={cardVariants} />
@@ -123,7 +133,7 @@ export default function Skills() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
           >
             {softSkills.map((skill) => (
               <motion.div
